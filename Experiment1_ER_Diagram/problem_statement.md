@@ -30,15 +30,11 @@ FlexiFit Gym wants a database to manage its members, trainers, and fitness progr
 
 | Entity | Attributes (PK, FK) | Notes |
 |--------|--------------------|-------|
-| User	user_id (PK), name,mobile_no, address	Identifies the user.
-Permission	per_id (PK), per_module, per_name	Defines permissions granted to the user.
-Trainer	trainer_id (PK), name, mobile, email	Represents trainers managing the members.
-Member	mem_id (PK), mem_type, mem_name, mem_mobile, mem_email	Represents gym members.
-Fitness	fit_id (PK), fit_type, fit_desc	Defines the fitness programs.       |                    |       |
-|        |                    |       |
-|        |                    |       |
-|        |                    |       |
-|        |                    |       |
+|   User     |user_id (PK), name,mobile_no, address|	Identifies the user. |
+|   Permission|	per_id (PK), per_module, per_name|	Defines permissions granted to the user.|
+|   Trainer|trainer_id (PK), name, mobile, email	|Represents trainers managing the members.|
+|Member	|mem_id (PK), mem_type, mem_name, mem_mobile, mem_email	|Represents gym members.|
+|Fitness|	fit_id (PK), fit_type, fit_desc	|Defines the fitness programs.  |
 
 ### Relationships and Constraints
 
