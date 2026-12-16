@@ -108,118 +108,190 @@ CREATE TABLE Table_Name (
 -- Paste Question 1 here
 
 ```sql
--- Paste your SQL code below for Question 1
+CREATE TABLE Orders(
+OrderID INTEGER,
+OrderDate TEXT,
+CustomerID INTEGER
+);
+
 ```
 
 **Output:**
 
-![Output1](output.png)
+<img width="1273" height="782" alt="712313666-cbb8b5ff-c9c6-4272-855a-5b2670797135" src="https://github.com/user-attachments/assets/e202d3c3-30a2-4b05-b4fc-472ab055666a" />
+
 
 **Question 2**
 ---
--- Paste Question 2 here
+Write an SQL query to add a new column email of type TEXT to the Student_details table, and ensure that this column cannot contain NULL values and make default value as 'Invalid'
 
 ```sql
--- Paste your SQL code below for Question 2
+ALTER TABLE Student_details
+ADD COLUMN email TEXT NOT NULL DEFAULT 'Invalid';
 ```
 
 **Output:**
 
-![Output2](output.png)
+<img width="1298" height="681" alt="712315254-f4830a01-b3f2-4683-956d-13d4c1d96ebd" src="https://github.com/user-attachments/assets/fbe42d94-5a96-4cb1-82bc-5daaa1fa2708" />
+
 
 **Question 3**
 ---
--- Paste Question 3 here
+Create a table named Shipments with the following constraints: ShipmentID as INTEGER should be the primary key. ShipmentDate as DATE. SupplierID as INTEGER should be a foreign key referencing Suppliers(SupplierID). OrderID as INTEGER should be a foreign key referencing Orders(OrderID).
 
 ```sql
--- Paste your SQL code below for Question 3
+CREATE TABLE Shipments(
+ShipmentID INTEGER PRIMARY KEY,
+ShipmentDate DATE,
+SupplierID INTEGER,
+OrderID INTEGER,
+FOREIGN KEY(SupplierID)REFERENCES Suppliers(SupplierID)
+FOREIGN KEY(OrderID)REFERENCES Orders(OrderID)
+);
+
+
+
 ```
 
 **Output:**
 
-![Output3](output.png)
+<img width="1282" height="693" alt="712318339-21eaec99-ce08-447f-b42b-fe4f3779ba0d" src="https://github.com/user-attachments/assets/6636f76b-a4f0-4566-97cd-6a8568dad98c" />
+
 
 **Question 4**
 ---
--- Paste Question 4 here
+Write a SQL query to add a column named Date_of_birth as Date in the Student_details table.
 
 ```sql
--- Paste your SQL code below for Question 4
+alter table Student_details
+add Date_of_birth  Date;
+
 ```
 
 **Output:**
 
-![Output4](output.png)
+<img width="1302" height="787" alt="712320232-cf4c1b9e-597c-42a6-9bf9-43f2682d5056" src="https://github.com/user-attachments/assets/9f8de44c-b84a-4347-b20b-3f8d38d2bfea" />
 
 **Question 5**
 ---
--- Paste Question 5 here
+Insert the following employees into the Employee table:
+
+EmployeeID Name Position Department Salary
+
+
 
 ```sql
--- Paste your SQL code below for Question 5
+INSERT INTO Employee
+(EmployeeID,Name,Position,Department,Salary)
+values('2','John Smith','Developer','IT','75000'),
+      ('3','Anna Bell','Designer','Marketing','68000');
+
 ```
 
 **Output:**
 
-![Output5](output.png)
+<img width="1276" height="782" alt="712322195-f45f0c96-62b7-44fd-ae1b-42edcb8c639c" src="https://github.com/user-attachments/assets/9f93619c-d00f-4946-be9d-34b3ff5db825" />
 
 **Question 6**
 ---
--- Paste Question 6 here
+Insert a student with RollNo 201, Name David Lee, Gender M, Subject Physics, and MARKS 92 into the Student_details table.
 
 ```sql
--- Paste your SQL code below for Question 6
+INSERT into Student_details(RollNo,Name,Gender,Subject,MARKS)
+VALUES(201,'David Lee','M','Physics',92);
 ```
 
 **Output:**
 
-![Output6](output.png)
+<img width="1291" height="676" alt="712324441-b8f567d8-6326-4e66-8344-573a642bdad1" src="https://github.com/user-attachments/assets/8be376aa-a996-4dd3-91ec-c2ffcabac9fa" />
+
 
 **Question 7**
 ---
--- Paste Question 7 here
 
+Create a table named Products with the following constraints:
+
+ProductID should be the primary key. ProductName should be NOT NULL. Price is of real datatype and should be greater than 0. Stock is of integer datatype and should be greater than or equal to 0.
 ```sql
--- Paste your SQL code below for Question 7
+CREATE TABLE Products(
+ProductID primary key,
+ProductName NOT NULL,
+Price real check(Price>0),
+Stock integer check(Stock>=0)
+);
+
+
 ```
 
 **Output:**
 
-![Output7](output.png)
+<img width="1250" height="700" alt="712327503-ad94963a-32f7-45c1-8081-8f004482f7ea" src="https://github.com/user-attachments/assets/78840a2d-4cba-4aa9-9226-3f78646f1879" />
+
 
 **Question 8**
 ---
--- Paste Question 8 here
+
+
+Create a new table named products with the following specifications: product_id as INTEGER and primary key. product_name as TEXT and not NULL. list_price as DECIMAL (10, 2) and not NULL. discount as DECIMAL (10, 2) with a default value of 0 and not NULL. A CHECK constraint at the table level to ensure: list_price is greater than or equal to discount discount is greater than or equal to 0 list_price is greater than or equal to 0
 
 ```sql
--- Paste your SQL code below for Question 8
+
+INSERT INTO Employee
+(EmployeeID,Name,Position,Department,Salary)
+values('2','John Smith','Developer','IT','75000'),
+      ('3','Anna Bell','Designer','Marketing','68000');
+
+
 ```
 
 **Output:**
 
-![Output8](output.png)
+<img width="1300" height="730" alt="712330238-5f532fa6-c601-412d-ad92-bc004a7e8c9b" src="https://github.com/user-attachments/assets/d034a7c7-a5cd-452c-a8f5-3196af960de5" />
+
 
 **Question 9**
 ---
--- Paste Question 9 here
+Create a table named Orders with the following constraints: OrderID as INTEGER should be the primary key. OrderDate as DATE should be not NULL. CustomerID as INTEGER should be a foreign key referencing Customers(CustomerID).
 
-```sql
--- Paste your SQL code below for Question 9
+
+```
+CREATE TABLE Orders(
+OrderID INTEGER PRIMARY KEY,
+OrderDate DATE NOT NULL,
+CustomerID INTEGER,
+FOREIGN KEY(CustomerID)REFERENCES Customers(CustomerID)
+);
+sql
+
+
+
 ```
 
 **Output:**
 
-![Output9](output.png)
+<img width="1276" height="717" alt="712332528-3194401c-5aca-4849-8cb1-0076c42c497c" src="https://github.com/user-attachments/assets/2e914c13-42d5-4ced-9b90-7a7d06a84f32" />
+
 
 **Question 10**
 ---
--- Paste Question 10 here
+Insert all employees from Former_employees into Employee
+
+Table attributes are EmployeeID, Name, Department, Salary
+
+
 
 ```sql
--- Paste your SQL code below for Question 10
+
+INSERT INTO Employee (EmployeeID, Name, Department, Salary)
+SELECT EmployeeID, Name, Department, Salary
+FROM Former_employees;
+
 ```
 
 **Output:**
+
+
+<img width="1246" height="712" alt="712335062-38887bdc-7397-4f36-be9a-9b72c6933512" src="https://github.com/user-attachments/assets/c8ae4809-e2d5-464b-a757-5149be885441" />
 
 ![Output10](output.png)
 
