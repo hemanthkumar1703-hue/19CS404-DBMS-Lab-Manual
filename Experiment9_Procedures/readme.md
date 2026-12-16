@@ -64,6 +64,22 @@ Key Differences:
 Square of 6 is 36
 
 ---
+**Program**
+```
+CREATE OR REPLACE PROCEDURE find_square (num IN NUMBER)
+IS
+   result NUMBER;
+BEGIN
+   result := num * num;
+   DBMS_OUTPUT.PUT_LINE('Square of ' || num || ' is ' || result);
+END;
+
+```
+```
+EXEC find_square(6);
+```
+**Output**
+<img width="1412" height="734" alt="444791413-7f45dc70-6b29-4c03-926b-e8ab4a1fde05" src="https://github.com/user-attachments/assets/a3f9bd33-f39c-4e49-b23c-c3577b8a0572" />
 
 ## 2. Write a PL/SQL Function to Return the Factorial of a Number
 
@@ -78,6 +94,27 @@ Square of 6 is 36
 Factorial of 5 is 120
 
 ---
+**Program**
+```
+CREATE OR REPLACE FUNCTION get_factorial (n IN NUMBER)
+RETURN NUMBER
+IS
+   fact NUMBER := 1;
+BEGIN
+   FOR i IN 1..n LOOP
+      fact := fact * i;
+   END LOOP;
+   RETURN fact;
+END;
+```
+```
+BEGIN
+   DBMS_OUTPUT.PUT_LINE('Factorial of 5 is ' || get_factorial(5));
+END;
+```
+**Output**
+<img width="1409" height="735" alt="444791458-48269182-26a6-4a64-be72-1d903a8a09dd" src="https://github.com/user-attachments/assets/e0647984-5e3e-4135-9b36-87aec10e8f5a" />
+
 
 ## 3. Write a PL/SQL Procedure to Check Whether a Number is Even or Odd
 
@@ -91,6 +128,24 @@ Factorial of 5 is 120
 12 is Even
 
 ---
+**Program**
+```
+CREATE OR REPLACE PROCEDURE check_even_odd (n IN NUMBER)
+IS
+BEGIN
+   IF MOD(n, 2) = 0 THEN
+      DBMS_OUTPUT.PUT_LINE(n || ' is Even');
+   ELSE
+      DBMS_OUTPUT.PUT_LINE(n || ' is Odd');
+   END IF;
+END;
+```
+```
+EXEC check_even_odd(12);
+```
+**Output**
+<img width="1394" height="793" alt="444791475-3b4307b7-2fa1-4d4f-81ac-9947938c4359" src="https://github.com/user-attachments/assets/7c952f0f-e9ce-4427-b599-db898370a361" />
+
 
 ## 4. Write a PL/SQL Function to Return the Reverse of a Number
 
@@ -103,8 +158,30 @@ Factorial of 5 is 120
 
 **Expected Output:**  
 Reversed number of 1234 is 4321
-
 ---
+**Program**
+```
+CREATE OR REPLACE FUNCTION reverse_number (n IN NUMBER)
+RETURN NUMBER
+IS
+   rev NUMBER := 0;
+   temp NUMBER := n;
+BEGIN
+   WHILE temp > 0 LOOP
+      rev := rev * 10 + MOD(temp, 10);
+      temp := TRUNC(temp / 10);
+   END LOOP;
+   RETURN rev;
+END;
+```
+```
+BEGIN
+   DBMS_OUTPUT.PUT_LINE('Reversed number of 1234 is ' || reverse_number(1234));
+END;
+```
+**Output**
+<img width="1396" height="741" alt="444791499-f1f612c1-985a-441a-93a4-1c9543bd9dd9" src="https://github.com/user-attachments/assets/97dfbe07-beb0-4bab-8055-bad2813c8de6" />
+
 
 ## 5. Write a PL/SQL Procedure to Display the Multiplication Table of a Number
 
@@ -121,6 +198,22 @@ Multiplication table of 5:
 5 x 3 = 15  
 ...  
 5 x 10 = 50
+**Program**
+```
+CREATE OR REPLACE PROCEDURE print_table (n IN NUMBER)
+IS
+BEGIN
+   DBMS_OUTPUT.PUT_LINE('Multiplication table of ' || n || ':');
+   FOR i IN 1..10 LOOP
+      DBMS_OUTPUT.PUT_LINE(n || ' x ' || i || ' = ' || (n * i));
+   END LOOP;
+END;
+```
+```
+EXEC print_table(5);
+```
+**Output**
+<img width="1395" height="730" alt="444791524-1065ae26-9eff-47c2-9c42-6817b6b272ac" src="https://github.com/user-attachments/assets/f8d97c57-3b0f-44e8-9957-77891c0e8ea1" />
 
 ## RESULT
 Thus, the PL/SQL programs using procedures and functions were written, compiled, and executed successfully.
