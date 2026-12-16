@@ -23,13 +23,18 @@ FlexiFit Gym wants a database to manage its members, trainers, and fitness progr
 
 ### ER Diagram:
 *Paste or attach your diagram here*  
-![ER Diagram](er_diagram_fitness.png)
+
+<img width="666" height="622" alt="483870482-067a8872-0a16-4d0f-80c3-cde5fbe2cb97" src="https://github.com/user-attachments/assets/41b6d033-80d9-48e4-b609-67b4b6418378" />
 
 ### Entities and Attributes
 
 | Entity | Attributes (PK, FK) | Notes |
 |--------|--------------------|-------|
-|        |                    |       |
+| User	user_id (PK), name,mobile_no, address	Identifies the user.
+Permission	per_id (PK), per_module, per_name	Defines permissions granted to the user.
+Trainer	trainer_id (PK), name, mobile, email	Represents trainers managing the members.
+Member	mem_id (PK), mem_type, mem_name, mem_mobile, mem_email	Represents gym members.
+Fitness	fit_id (PK), fit_type, fit_desc	Defines the fitness programs.       |                    |       |
 |        |                    |       |
 |        |                    |       |
 |        |                    |       |
